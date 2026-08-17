@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pour Christelle ♥ — 19 ans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@400;500;700&family=Parisienne&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#150a24;
+  --violet:#3c1361;
+  --orchidee:#9a4fd1;
+  --lilas:#d3aeff;
+  --rosepoudre:#f4c9e2;
+  --ivoire:#fbf6ff;
+  --or:#e8c987;
+}
+*{box-sizing:border-box}
+::selection{background:var(--orchidee);color:#fff}
+body{
+  margin:0;color:var(--ivoire);font-family:"DM Sans",sans-serif;
+  background:
+    radial-gradient(ellipse 60% 40% at 12% -5%, #7a3ac2 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 100% 15%, #c76bb0 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 50% 115%, #4a1c7a 0%, transparent 60%),
+    var(--noir);
+  min-height:100vh;overflow-x:hidden;
+}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(circle,#fff 1px,transparent 1.6px),radial-gradient(circle,#e6c8ff 1px,transparent 1.6px);
+  background-size:60px 60px,95px 95px;background-position:8px 6px,30px 50px}
+
+/* ---------- Porte d'entrée ---------- */
+.gate{position:fixed;z-index:10;inset:0;display:grid;place-items:center;padding:20px;
+  background:radial-gradient(ellipse 60% 45% at 20% 0%, #b163d9 0%, transparent 55%),radial-gradient(ellipse 60% 50% at 100% 100%, #5a2496 0%, transparent 55%),#1c0d30}
+.gate.hide{opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s ease}
+.gate-card{width:min(100%,470px);padding:46px 32px 36px;text-align:center;color:var(--noir);
+  background:linear-gradient(180deg,#fffdfc,#fbeffd);border:1px solid #ffffff;border-radius:6px 28px 6px 28px;
+  box-shadow:0 30px 80px #0b0016aa, inset 0 0 0 8px #ffffffb0;animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{opacity:0;transform:scale(.93) translateY(12px)}to{opacity:1;transform:none}}
+.gate-card .kicker{font:700 .72rem "DM Sans";letter-spacing:.22em;text-transform:uppercase;color:var(--orchidee)}
+.gate-card h1{font:500 clamp(2.1rem,7.5vw,3.2rem) "Fraunces",serif;line-height:1.15;margin:12px 0 14px;color:var(--violet)}
+.gate-card p{line-height:1.65;color:#6b4a7c}
+.choice-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+button{border:0;border-radius:999px;padding:14px 22px;color:var(--noir);background:var(--rosepoudre);
+  font:700 .96rem "DM Sans",sans-serif;cursor:pointer;box-shadow:0 8px 20px #12002044;transition:transform .2s,box-shadow .2s,background .2s}
+button:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 26px #12002055;background:var(--lilas)}
+button:active{transform:translateY(0) scale(.98)}
+button:focus-visible{outline:3px solid var(--orchidee);outline-offset:2px}
+.white{background:#fff}
+.hidden{display:none!important}
+.sweet{font-family:"Parisienne",cursive;font-size:1.5rem;color:var(--orchidee)}
+.code-box input{display:block;width:100%;padding:14px 17px;border:2px solid #e0b9e8;border-radius:13px;
+  font:1rem "DM Sans",sans-serif;text-align:center;outline:none;background:#fff}
+.code-box input:focus{border-color:var(--orchidee);box-shadow:0 0 0 4px #e9d3ff}
+.error{min-height:1.2em;color:#b2246b;font-size:.88rem;font-weight:700;margin-top:10px}
+.hint{margin-top:14px;font-size:.78rem;color:#a984b5}
+
+#confetti{position:fixed;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+#confetti span{position:absolute;top:-10%;font-size:1.4rem;opacity:0;animation:fall linear forwards}
+@keyframes fall{0%{opacity:0;transform:translateY(0) rotate(0deg)}8%{opacity:1}100%{opacity:0;transform:translateY(108vh) rotate(360deg)}}
+
+main{max-width:1080px;margin:auto;padding:34px 22px 90px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:38px;
+  padding-bottom:18px;border-bottom:1px solid #ffffff22}
+.brand{font:400 1.7rem "Parisienne",cursive;color:var(--ivoire)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tab{padding:10px 16px;color:#f1e4ff;background:#ffffff10;box-shadow:none;border:1px solid #ffffff1a}
+.tab.active{background:var(--orchidee);color:#fff;border-color:transparent}
+.panel{display:none}
+.panel.active{display:block;animation:fadeUp .55s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- Accueil ---------- */
+.welcome{min-height:64vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;position:relative}
+.eyebrow{color:var(--rosepoudre);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--rosepoudre)}
+.welcome h2{font:500 clamp(2.6rem,7.2vw,5rem) "Fraunces",serif;line-height:1.08;margin:16px 0 18px}
+.welcome h2 em{font-style:italic;color:var(--rosepoudre)}
+.lead{font-size:1.1rem;line-height:1.8;max-width:520px;color:#e5d5f5}
+
+.constellation-wrap{position:relative;width:min(100%,380px);justify-self:end;aspect-ratio:4/5}
+.constellation-wrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.constellation-wrap .cline{fill:none;stroke:var(--rosepoudre);stroke-width:1.4;stroke-dasharray:6 6;opacity:.55;
+  stroke-dashoffset:400;animation:draw 3.2s ease forwards .3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.constellation-wrap .cstar{fill:var(--or);animation:twinkle 2.6s ease-in-out infinite}
+.constellation-wrap .cstar:nth-child(2){animation-delay:.3s}
+.constellation-wrap .cstar:nth-child(3){animation-delay:.6s}
+.constellation-wrap .cstar:nth-child(4){animation-delay:.9s}
+.constellation-wrap .cstar:nth-child(5){animation-delay:1.2s}
+@keyframes twinkle{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
+.constellation-wrap .clabel{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font:400 1rem "Parisienne",cursive;color:var(--rosepoudre);white-space:nowrap}
+
+.hero-photo{width:min(92%,340px);aspect-ratio:4/5;overflow:hidden;position:absolute;left:5%;top:8%;
+  border:8px solid #ffffffe6;border-radius:50% 50% 18px 18px/44% 44% 18px 18px;
+  box-shadow:0 26px 55px #0a001c99;transform:rotate(-4deg);background:linear-gradient(145deg,#a85fd6,#4a1c7a)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo img.broken{display:none}
+.hero-photo .fallback{display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:3.4rem}
+.hero-photo.no-img .fallback{display:flex}
+
+.gift-card{max-width:700px;margin:56px auto 0;padding:34px;border:1px solid #ffffff2a;border-radius:6px 26px 6px 26px;
+  background:#ffffff10;backdrop-filter:blur(10px);text-align:center}
+.gift-card h3{font:500 2.1rem "Fraunces",serif;margin:0 0 6px;color:var(--rosepoudre)}
+.gift-options{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:22px 0}
+.gift-options label{padding:14px;border-radius:12px;background:#fff;color:#42245a;cursor:pointer;font-weight:700;display:block;transition:transform .15s}
+.gift-options label:has(input:checked){background:var(--rosepoudre);transform:scale(1.02)}
+.gift-options input{accent-color:var(--orchidee)}
+.answer{min-height:1.5em;color:var(--or);font-weight:700;margin-top:14px}
+
+/* ---------- Lettre ---------- */
+.letter-wrap{max-width:720px;margin:0 auto}
+.letter-frame{padding:clamp(30px,6vw,64px);border-radius:6px 30px 6px 30px;background:#fffdfb;
+  box-shadow:0 26px 65px #0a001c88;position:relative;color:var(--noir)}
+.letter-frame::before{content:"❤";position:absolute;top:-19px;left:50%;transform:translateX(-50%);width:38px;height:38px;
+  border-radius:50%;background:var(--orchidee);color:#fff;display:grid;place-items:center;font-size:1rem;box-shadow:0 6px 16px #0a001c66}
+.letter-signature{font:400 1.7rem "Parisienne",cursive;color:var(--violet);margin-top:10px}
+.letter-open{font:italic 500 1.4rem/1.6 "Cormorant Garamond",serif;color:var(--orchidee);margin:0 0 24px}
+.letter-text{color:#3d1f52;font:1.08rem/1.9 "Cormorant Garamond","DM Sans",serif;white-space:pre-line}
+
+.section-title{text-align:center;font:500 clamp(2.5rem,6.5vw,4.2rem) "Fraunces",serif;margin:0 0 40px;color:var(--ivoire)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{padding:10px 10px 16px;background:#fff;color:#402050;border-radius:4px;box-shadow:0 14px 30px #0a001c66;transform:rotate(-3deg);transition:transform .25s}
+.card:nth-child(2){transform:rotate(3deg) translateY(26px)}
+.card:nth-child(3){transform:rotate(-1deg)}
+.card:hover{transform:rotate(0) translateY(-4px) scale(1.02)}
+.card .img-box{width:100%;aspect-ratio:1/1.22;overflow:hidden;background:linear-gradient(145deg,#a85fd6,#4a1c7a);display:grid;place-items:center;font-size:2.4rem}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card img.broken{display:none}
+.card p{margin:14px 5px 0;font:1.25rem "Parisienne",cursive;text-align:center;color:var(--violet)}
+
+footer{text-align:center;margin-top:80px;color:#c9aee0;font-size:.9rem}
+.music-toggle{position:fixed;bottom:18px;right:18px;z-index:8;width:52px;height:52px;border-radius:50%;
+  font-size:1.3rem;padding:0;display:grid;place-items:center;box-shadow:0 12px 26px #0a001c77;background:var(--orchidee);color:#fff}
+
+@media(max-width:760px){
+  main{padding:22px 16px 70px}
+  .top{align-items:flex-start;flex-direction:column;gap:14px}
+  .tabs{justify-content:flex-start}
+  .welcome{grid-template-columns:1fr;text-align:center;min-height:auto;gap:52px}
+  .lead{margin-inline:auto}
+  .eyebrow{justify-content:center}
+  .constellation-wrap{justify-self:center;width:min(72vw,300px);order:-1}
+  .hero-photo{left:50%;transform:translateX(-50%) rotate(-3deg);width:min(78vw,300px)}
+  .gift-options{grid-template-columns:1fr}
+  .gallery{gap:10px}
+  .card{padding:7px 7px 12px}
+  .card p{font-size:1.05rem}
+  .card:nth-child(2){transform:rotate(3deg) translateY(16px)}
+  .letter-frame{padding:28px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<audio id="music" loop preload="none">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="stars"></div>
+<div id="confetti"></div>
+
+<div id="gate" class="gate">
+  <div class="gate-card" id="step1">
+    <div class="kicker">17 août</div>
+    <div class="sweet">Coucou, ma Princesse ♥</div>
+    <h1>Tu veux avoir ton cadeau ?</h1>
+    <p>Réfléchis bien avant de répondre…</p>
+    <div class="choice-row">
+      <button id="yes1">Oui, évidemment !</button>
+      <button id="no1" class="white">Non 😌</button>
+    </div>
+  </div>
+
+  <div class="gate-card hidden" id="stepNo">
+    <div class="sweet">Hmm… je te connais trop bien.</div>
+    <h1>« Non » voulait dire « oui », c'est ça ?</h1>
+    <p>Je savais que tu allais cliquer sur non juste pour me taquiner. Mais ton cadeau t'attend, mon poussin. ♥</p>
+    <button class="next">D'accord, je veux mon cadeau ✨</button>
+  </div>
+
+  <div class="gate-card hidden" id="step2">
+    <div class="sweet">Dernière question…</div>
+    <h1>Oui ou oui ?</h1>
+    <p>Il n'y a vraiment qu'une bonne réponse.</p>
+    <div class="choice-row">
+      <button class="next">Oui ♥</button>
+      <button class="next white">Oui, bien sûr !</button>
+    </div>
+  </div>
+
+  <form class="gate-card code-box hidden" id="codeForm">
+    <div class="sweet">Tu y es presque…</div>
+    <h1>Le code secret</h1>
+    <p>Entre la date qui ouvre ton cadeau.</p>
+    <input id="code" inputmode="numeric" autocomplete="off" placeholder="Ton code secret" required>
+    <button type="submit">Ouvrir le cadeau ✨</button>
+    <p id="error" class="error" role="alert"></p>
+    <p class="hint">Indice : jour, mois, année ♥</p>
+  </form>
+</div>
+
+<main>
+  <header class="top">
+    <div class="brand">Pour Christelle ♥</div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="bienvenue">Bienvenue</button>
+      <button class="tab" data-tab="lettre">Ta lettre</button>
+      <button class="tab" data-tab="souvenirs">Nos souvenirs</button>
+    </nav>
+  </header>
+
+  <section class="panel active" id="bienvenue">
+    <div class="welcome">
+      <div>
+        <div class="eyebrow">17 août · 19 ans</div>
+        <h2>Bonne arrivée dans tes <em>19 ans</em>, mon poussin ♥</h2>
+        <p class="lead">
+          Ce petit monde violet est juste pour toi. J'espère que cette année sera remplie de paix, de réussite, de beaux rêves et de tout ce qui te fait sourire.
+        </p>
+      </div>
+
+      <div style="position:relative">
+        <div class="constellation-wrap" aria-hidden="true">
+          <svg viewBox="0 0 300 375">
+            <polyline class="cline" points="40,60 90,140 60,230 190,260 250,110" />
+            <circle class="cstar" cx="40" cy="60" r="4"/>
+            <circle class="cstar" cx="90" cy="140" r="4"/>
+            <circle class="cstar" cx="60" cy="230" r="4"/>
+            <circle class="cstar" cx="190" cy="260" r="4"/>
+            <circle class="cstar" cx="250" cy="110" r="4"/>
+          </svg>
+          <div class="clabel">5 ans, une histoire ✨</div>
+        </div>
+        <div class="hero-photo" id="heroPhoto">
+          <img src="photo1.jpeg" alt="Christelle" onerror="this.classList.add('broken');this.parentElement.classList.add('no-img')">
+          <div class="fallback">💜</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gift-card">
+      <h3>Une question importante…</h3>
+      <p>Quel cadeau physique te ferait le plus plaisir ?</p>
+
+      <div class="gift-options">
+        <label><input type="radio" name="gift" value="Un parfum"> Un parfum</label>
+        <label><input type="radio" name="gift" value="Un bijou"> Un bijou</label>
+        <label><input type="radio" name="gift" value="Une tenue"> Une tenue</label>
+        <label><input type="radio" name="gift" value="Une sortie avec toi"> Une sortie avec toi</label>
+      </div>
+
+      <button id="giftSend">Envoyer mon choix à Moaye ♥</button>
+      <p class="answer" id="giftAnswer"></p>
+    </div>
+  </section>
+
+  <section class="panel" id="lettre">
+    <h2 class="section-title">Ma lettre pour toi</h2>
+
+    <div class="letter-wrap">
+      <div class="letter-frame">
+        <p class="letter-open">Ma Christelle...</p>
+        <div class="letter-text">À ma Princesse, pour tes 19 ans ❤️
+
+Ma Princesse,
+
+Aujourd'hui, tu as 19 ans.
+
+Et je ne sais même pas vraiment par où commencer, parce que quand je pense à toi, je pense à tellement de choses, tellement de souvenirs, tellement de moments vécus ensemble que j'ai l'impression qu'une simple lettre ne pourra jamais contenir tout ce que j'ai à te dire.
+
+Mais je vais quand même essayer.
+
+Il y a cinq ans, je ne pensais probablement pas que cette histoire allait prendre une telle place dans ma vie. Tout a commencé presque comme une blague, avec un simple jeu d'Action ou Vérité, par l'intermédiaire de Méora. À la base, c'était juste pour rigoler. Rien de sérieux. Rien qui laissait imaginer que cinq ans plus tard, j'allais être là à écrire une lettre pour les 19 ans de la fille qui allait devenir l'une des personnes les plus importantes de ma vie.
+
+C'est quand même drôle, la vie.
+
+Parfois, les choses les plus importantes commencent sans qu'on sache qu'elles vont le devenir.
+
+Et toi, tu es devenue importante.
+
+Vraiment importante.
+
+Pendant ces cinq années, on a connu énormément de choses. Des moments où tout allait bien, des moments où on riait pour rien, des moments où on avait simplement besoin d'être ensemble. Mais aussi des moments beaucoup plus difficiles.
+
+Et cette année, particulièrement, je sais qu'on n'a pas été comme avant.
+
+On s'est beaucoup plus disputés. On s'est parfois mal compris. On a probablement tous les deux eu des moments où on s'est demandé comment deux personnes qui s'aiment autant pouvaient parfois avoir autant de mal à se comprendre.
+
+Je ne vais pas faire semblant que tout a toujours été parfait entre nous.
+
+Ça ne l'a jamais été.
+
+Mais peut-être que c'est justement ça qui rend notre histoire réelle.
+
+Parce qu'aimer quelqu'un, ce n'est pas seulement l'aimer quand tout est facile. C'est aussi continuer à essayer de comprendre cette personne quand on n'y arrive plus. C'est apprendre à écouter quand on a envie de répondre. C'est choisir de réparer plutôt que de simplement partir.
+
+Et malgré tous nos hauts et nos bas, il y a une chose que je n'oublierai jamais :
+
+tu as toujours été là.
+
+Tu as été là dans des moments où je n'étais pas forcément facile à supporter. Tu as été là dans des périodes où j'avais moi-même du mal à me supporter. Tu as été là pendant mes opérations, dans des moments où j'étais vulnérable, inquiet, parfois perdu.
+
+Et je ne suis pas sûr que tu réalises à quel point ta présence a compté pour moi.
+
+Il y a eu des moments dans ma vie où je pensais que je n'allais plus réussir à tenir. Des moments où ma tête était devenue un endroit extrêmement difficile à habiter. Et ta présence m'a aidé à traverser ces périodes.
+
+Je ne te dis pas ça pour te faire porter le poids de ma vie sur tes épaules.
+
+Je te le dis parce que je veux que tu saches que ta présence a eu une valeur immense pour moi.
+
+Tu m'as rappelé que j'étais encore capable de ressentir.
+
+Et surtout, tu m'as fait sentir humain.
+
+C'est probablement l'une des choses les plus difficiles à expliquer chez toi.
+
+Tu es la personne qui peut me faire ressentir un bonheur que j'ai parfois du mal à comparer à autre chose. Mais tu es aussi probablement la personne qui peut me toucher le plus profondément.
+
+Et pourtant, malgré tout ça, avec toi, je n'ai jamais vraiment eu besoin de jouer un rôle.
+
+Je n'ai pas besoin d'être plus fort que je ne le suis.
+
+Je n'ai pas besoin de faire semblant d'avoir toutes les réponses.
+
+Je n'ai pas besoin d'être quelqu'un d'autre.
+
+Avec toi, je peux simplement être moi.
+
+Et ça, pour moi, ça vaut énormément.
+
+J'aime tellement de choses chez toi que je pourrais probablement remplir des pages entières.
+
+J'aime ton physique, évidemment. Et tu sais très bien que je pourrais te regarder pendant des heures et trouver quelque chose à admirer chez toi.
+
+Mais ce que j'aime encore plus, c'est ce contraste qui existe en toi.
+
+Tu peux montrer au monde entier que tu es insensible, forte, presque impossible à atteindre...
+
+Alors qu'au fond, je sais qu'il y a simplement une petite Princesse derrière tout ça.
+
+Une Princesse qui ressent énormément.
+
+Une Princesse qui peut être sensible, qui peut avoir peur, qui peut douter, mais qui continue quand même.
+
+Et c'est cette partie de toi que j'aime particulièrement.
+
+J'admire ton courage.
+
+Même quand tu es pessimiste. Même quand tu ne crois pas forcément que les choses vont bien se passer. Même quand tu traverses tes propres difficultés en silence.
+
+Tu continues.
+
+Tu avances.
+
+Tu essaies.
+
+Et surtout, tu veux rendre tes parents fiers.
+
+Je ne sais pas si tu mesures vraiment la valeur de cette qualité chez toi.
+
+Mais moi, je la vois.
+
+Et j'en suis fier.
+
+Je suis fier de la fille que tu es aujourd'hui.
+
+Et je sais que tu vas devenir une femme extraordinaire.
+
+Je ne sais pas exactement où la vie nous emmènera. Personne ne peut le savoir.
+
+Peut-être que dans quelques années, nous regarderons ces cinq années avec un immense sourire en nous demandant comment on a pu grandir aussi vite.
+
+Peut-être que la vie nous réservera des choses que nous n'avons même pas encore imaginées.
+
+Mais ce que je sais aujourd'hui, c'est que je veux faire de mon mieux pour t'aimer correctement.
+
+Pour te mériter.
+
+Pour te respecter.
+
+Pour te soutenir.
+
+Pour te voir grandir et devenir la femme que tu es destinée à être.
+
+Je veux te voir découvrir ton plein potentiel.
+
+Je veux te voir t'affirmer.
+
+Je veux te voir réussir dans tes études, dans tes projets, dans ta vie, dans tout ce que tu entreprendras.
+
+Je veux te voir heureuse.
+
+Et pas seulement heureuse avec moi.
+
+Heureuse avec toi-même.
+
+Parce que tu mérites de regarder la personne que tu es devenue et de te dire :
+
+« Je suis fière de moi. »
+
+Tes 19 ans représentent pour moi quelque chose de particulier.
+
+Tu quittes doucement une partie de l'enfance pour entrer davantage dans cette période où tu vas devenir la femme que tu portes déjà en toi.
+
+Et si je pouvais te faire un cadeau qui ne s'achète pas, ce serait celui-ci :
+
+J'aimerais que tu puisses voir ne serait-ce qu'une partie de ce que moi je vois en toi.
+
+J'aimerais que tu puisses comprendre que tu es capable de tellement plus que ce que tes doutes peuvent parfois te laisser croire.
+
+J'aimerais que tu ne laisses jamais les moments difficiles te faire oublier ta valeur.
+
+Et j'aimerais que, même lorsque tu penseras ne pas être à la hauteur, tu te rappelles qu'il existe au moins une personne qui croit profondément en toi.
+
+Moi.
+
+Et puis il y a nous.
+
+Nous deux.
+
+Notre histoire complètement improbable qui a commencé avec un jeu d'Action ou Vérité.
+
+Cinq ans plus tard, nous voilà.
+
+Avec nos souvenirs.
+
+Nos fous rires.
+
+Nos disputes.
+
+Nos réconciliations.
+
+Nos moments de doute.
+
+Nos moments de bonheur.
+
+Et même cette fameuse fois où, alors que j'étais venu te voir tranquillement, Madame a décidé d'agrapher mon doigt avec une agrafeuse. 😂
+
+Franchement, je ne sais toujours pas si je dois considérer ça comme une preuve d'amour ou une tentative d'assassinat.
+
+Mais évidemment, même ça fait partie des souvenirs que je garderai.
+
+Et je sais que tu vas probablement encore sourire comme tu le fais toujours, même dans les situations où tu m'énerves avec ton petit sourire. 😂
+
+Ma Princesse, mon poussin, mon cœur, mon bébé...
+
+Je veux que tu saches quelque chose.
+
+Je suis fier de la fille que tu as été.
+
+Je suis fier de la fille que tu es aujourd'hui.
+
+Et je serai fier de la femme que tu deviendras.
+
+Peu importe les changements.
+
+Peu importe les difficultés.
+
+Peu importe les années qui passeront.
+
+Je veux toujours pouvoir regarder ton parcours et me dire :
+
+« J'ai connu cette fille avant qu'elle ne devienne cette femme extraordinaire. »
+
+Et si la vie nous permet de continuer cette histoire, je ferai de mon mieux pour être à tes côtés dans les différentes étapes qui nous attendent.
+
+Je veux être là pour tes victoires.
+
+Je veux être là quand tu douteras.
+
+Je veux être là quand tu auras besoin de quelqu'un pour te rappeler qui tu es.
+
+Je veux être là pour applaudir tes réussites, même les plus petites.
+
+Je veux être là pour te voir réaliser tes rêves.
+
+Et je veux te donner autant que possible l'amour, la paix, la sécurité et le bonheur que tu mérites.
+
+Je ne te promets pas que nous ne nous disputerons plus.
+
+Je ne te promets pas que tout sera toujours facile.
+
+Je ne te promets pas d'être parfait.
+
+Mais je peux te promettre une chose :
+
+je continuerai de faire de mon mieux pour être présent dans ta vie, de prendre soin de ce que nous avons et de ne jamais abandonner l'idée que nous pouvons toujours devenir meilleurs l'un pour l'autre.
+
+Parce qu'après cinq ans, malgré tout ce que nous avons traversé, malgré nos incompréhensions et nos disputes, je suis toujours là.
+
+Et aujourd'hui, plus que tout, je veux simplement te souhaiter un joyeux anniversaire.
+
+Je te souhaite 19 années qui ouvrent la porte à encore beaucoup de bonheur.
+
+Je te souhaite la réussite.
+
+Je te souhaite la paix.
+
+Je te souhaite de devenir exactement la femme que tu veux être.
+
+Je te souhaite de rendre tes parents fiers.
+
+Je te souhaite de ne jamais perdre cette petite fille qui se cache derrière ton air d'insensible.
+
+Je te souhaite de croire davantage en toi.
+
+Je te souhaite de rencontrer des personnes qui verront ta valeur et qui sauront la respecter.
+
+Et surtout...
+
+Je te souhaite de connaître un bonheur tellement grand que même les périodes difficiles que tu as traversées finiront par te sembler petites.
+
+Joyeux 19e anniversaire, Christelle.
+
+Merci pour ces cinq années.
+
+Merci pour les sourires.
+
+Merci pour les souvenirs.
+
+Merci pour ta présence.
+
+Merci d'avoir été là quand j'en avais besoin.
+
+Merci d'être toi.
+
+Et même si je ne sais pas exactement ce que demain nous réserve, aujourd'hui je sais une chose :
+
+je suis heureux d'avoir rencontré cette fille de 14 ans qui, à travers un simple jeu, est devenue une partie aussi importante de ma vie.
+
+Et quelque part, j'espère que le garçon que j'étais il y a cinq ans serait fier de l'homme que je suis devenu avec elle.
+
+Mais surtout, j'espère que la fille que tu étais il y a cinq ans serait fière de la femme que tu es en train de devenir.
+
+Alors avance.
+
+Grandis.
+
+Rêve.
+
+Aime.
+
+Réussis.
+
+Et surtout, n'oublie jamais ta valeur.
+
+Parce que moi, je ne l'oublierai pas.
+
+Joyeux anniversaire, ma Princesse. ❤️
+
+Je t'aime.
+
+Et je te souhaite encore et encore tout ce que ce monde pourra offrir de beau.</div>
+        <p class="letter-signature">Ton Namoureux. ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="souvenirs">
+    <h2 class="section-title">Nos souvenirs</h2>
+
+    <div class="gallery">
+      <article class="card">
+        <div class="img-box">
+          <img src="photo1.jpeg" alt="Christelle" onerror="this.classList.add('broken');this.insertAdjacentHTML('afterend','💜')">
+        </div>
+        <p>Douceur</p>
+      </article>
+
+      <article class="card">
+        <div class="img-box">
+          <img src="photo2.jpeg" alt="Christelle" onerror="this.classList.add('broken');this.insertAdjacentHTML('afterend','🐥')">
+        </div>
+        <p>Mon poussin</p>
+      </article>
+
+      <article class="card">
+        <div class="img-box">
+          <img src="photo3.jpeg" alt="Christelle" onerror="this.classList.add('broken');this.insertAdjacentHTML('afterend','✨')">
+        </div>
+        <p>Mon sourire</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>Fait avec amour par Moaye, juste pour toi. ♥</footer>
+</main>
+
+<button class="music-toggle hidden" id="musicToggle" aria-label="Couper ou remettre la musique">🔊</button>
+
+<script>
+const steps = [
+  document.getElementById('step1'),
+  document.getElementById('stepNo'),
+  document.getElementById('step2'),
+  document.getElementById('codeForm')
+];
+const show = n => steps.forEach((step, i) => step.classList.toggle('hidden', i !== n));
+
+document.getElementById('yes1').onclick = () => show(2);
+document.getElementById('no1').onclick = () => show(1);
+document.querySelector('#stepNo .next').onclick = () => show(2);
+document.querySelectorAll('#step2 .next').forEach(b => b.onclick = () => show(3));
+
+function launchConfetti(){
+  const hearts = ['❤','💜','✨','💗'];
+  const box = document.getElementById('confetti');
+  for (let i = 0; i < 46; i++){
+    const s = document.createElement('span');
+    s.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (3 + Math.random() * 2.5) + 's';
+    s.style.animationDelay = (Math.random() * 1.2) + 's';
+    s.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+    box.appendChild(s);
+    setTimeout(() => s.remove(), 7000);
+  }
+}
+
+document.getElementById('codeForm').addEventListener('submit', event => {
+  event.preventDefault();
+  if (document.getElementById('code').value.replace(/\s/g, '') === '17082007') {
+    document.getElementById('gate').classList.add('hide');
+    launchConfetti();
+    const music = document.getElementById('music');
+    const toggle = document.getElementById('musicToggle');
+    music.play().then(() => {
+      toggle.classList.remove('hidden');
+    }).catch(() => {
+      toggle.classList.remove('hidden');
+      toggle.textContent = '🔇';
+    });
+  } else {
+    document.getElementById('error').textContent =
+      'Ce n\u2019est pas encore le bon code… essaie encore ♥';
+  }
+});
+
+document.getElementById('musicToggle').addEventListener('click', function(){
+  const music = document.getElementById('music');
+  if (music.paused){
+    music.play();
+    this.textContent = '🔊';
+  } else {
+    music.pause();
+    this.textContent = '🔇';
+  }
+});
+
+document.querySelectorAll('.tab').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById(button.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+document.getElementById('giftSend').onclick = () => {
+  const choice = document.querySelector('input[name="gift"]:checked');
+  document.getElementById('giftAnswer').textContent = choice
+    ? `Noté : ${choice.value}… Moaye a reçu le message ♥`
+    : 'Choisis une idée, mon poussin ♥';
+};
+</script>
+</body>
+</html>
